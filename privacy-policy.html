@@ -91,7 +91,7 @@
 
 <main>
     <div class="last-updated">
-        📅 Última actualización: 12 de diciembre de 2026 · Versión 1.0
+        📅 Última actualización: 12 de diciembre de 2026 · Versión 1.1
     </div>
 
     <p>En <strong>KVANT</strong>, desarrolladores de <strong>Vozu</strong>, nos comprometemos a proteger tu privacidad. Esta política explica qué información recopilamos, cómo la usamos y cómo la protegemos cuando usas nuestra aplicación.</p>
@@ -99,7 +99,7 @@
     <h2>1. Información que recopilamos</h2>
     <div class="highlight">
         <strong>Datos de ubicación</strong>
-        <p>Vozu utiliza tu ubicación GPS para mostrar mensajes de audio (Voxes) cercanos a tu posición y para geolocalizar los mensajes que grabas. La ubicación se usa únicamente en tiempo real y no se almacena de forma continua.</p>
+        <p>Vozu utiliza tu ubicación GPS para mostrar mensajes de audio (Voxes) cercanos a tu posición y para geolocalizar los mensajes que grabas. La ubicación se usa en tiempo real y no se almacena de forma continua; solo guardamos la ubicación del lugar donde publicas cada audio.</p>
     </div>
     <div class="highlight">
         <strong>Grabaciones de audio</strong>
@@ -109,12 +109,22 @@
         <strong>Identificador anónimo</strong>
         <p>Usamos Firebase Authentication para asignar un identificador único y anónimo a cada dispositivo. No recopilamos nombres, correos electrónicos ni contraseñas.</p>
     </div>
+    <div class="highlight">
+        <strong>Notificaciones</strong>
+        <p>Si permites las notificaciones, guardamos un token de Firebase Cloud Messaging asociado a tu identificador anónimo. Lo usamos solo para avisarte cuando alguien reacciona a tus audios.</p>
+    </div>
+    <div class="highlight">
+        <strong>Reportes de contenido</strong>
+        <p>Cuando reportas un audio, guardamos el motivo del reporte, tu identificador anónimo, el enlace al audio, su categoría y su ubicación, para poder revisar el caso.</p>
+    </div>
 
     <h2>2. Cómo usamos tu información</h2>
     <ul>
         <li>Mostrar Voxes cercanos a tu ubicación en el mapa</li>
         <li>Permitirte grabar y publicar mensajes de audio geolocalizados</li>
         <li>Registrar reacciones y contadores de reproducciones</li>
+        <li>Avisarte cuando alguien reacciona a tus audios</li>
+        <li>Revisar los reportes de contenido y proteger a los usuarios</li>
         <li>Mejorar el rendimiento y la experiencia de la app</li>
     </ul>
 
@@ -124,26 +134,31 @@
         <li><strong>Firebase Authentication</strong> — Autenticación anónima</li>
         <li><strong>Cloud Firestore</strong> — Almacenamiento de metadatos de Voxes</li>
         <li><strong>Firebase Storage</strong> — Almacenamiento de archivos de audio</li>
+        <li><strong>Firebase Cloud Messaging</strong> — Envío de notificaciones</li>
+        <li><strong>Cloud Functions for Firebase</strong> — Procesos automáticos: notificaciones y eliminación de audios caducados</li>
         <li><strong>Google Maps SDK</strong> — Visualización del mapa</li>
     </ul>
     <p>Estos servicios están sujetos a la <a href="https://policies.google.com/privacy" style="color:#BB86FC">Política de Privacidad de Google</a>.</p>
 
     <h2>4. Permisos que solicitamos</h2>
     <ul>
-        <li><strong>Ubicación (ACCESS_FINE_LOCATION)</strong> — Para mostrar y publicar Voxes cerca de ti</li>
+        <li><strong>Ubicación precisa y aproximada (ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)</strong> — Para mostrar y publicar Voxes cerca de ti</li>
         <li><strong>Micrófono (RECORD_AUDIO)</strong> — Para grabar mensajes de voz</li>
+        <li><strong>Notificaciones (POST_NOTIFICATIONS)</strong> — Para avisarte de reacciones a tus audios. Es opcional</li>
         <li><strong>Internet (INTERNET)</strong> — Para sincronizar datos con Firebase</li>
     </ul>
 
     <h2>5. Retención y eliminación de datos</h2>
-    <p>Los Voxes (mensajes de audio y metadatos) se eliminan automáticamente 4 horas después de su publicación. Los identificadores anónimos de dispositivo persisten hasta que desinstales la app.</p>
+    <p>Los Voxes son visibles durante 4 horas. Después, un proceso automático elimina el archivo de audio y sus datos, normalmente en menos de una hora.</p>
+    <p>Los audios que han sido reportados se conservan ocultos hasta que terminamos de revisarlos. Si contienen material ilegal, pueden conservarse y entregarse a las autoridades competentes, como se explica en nuestros <a href="estandares-seguridad-infantil.html" style="color:#BB86FC">Estándares de seguridad infantil</a>. Los reportes se conservan mientras sean necesarios para la revisión y para cumplir obligaciones legales.</p>
+    <p>El identificador anónimo y el token de notificaciones se conservan hasta que nos pidas eliminarlos.</p>
     <p>Puedes solicitar la eliminación de tus datos en cualquier momento contactándonos.</p>
 
     <h2>6. Seguridad</h2>
-    <p>Implementamos medidas de seguridad técnicas incluyendo reglas de acceso en Firebase que garantizan que solo usuarios autenticados puedan publicar contenido, y que cada usuario solo pueda modificar su propio contenido.</p>
+    <p>Implementamos reglas de acceso en Firebase que garantizan que solo usuarios autenticados puedan publicar contenido, que solo el autor pueda eliminar su audio y que los demás usuarios solo puedan sumar reacciones, reproducciones y reportes. Los reportes no se pueden consultar desde la app.</p>
 
     <h2>7. Menores de edad</h2>
-    <p>Vozu no está dirigida a menores de 13 años. No recopilamos conscientemente información de menores. Si eres padre o tutor y crees que tu hijo ha proporcionado información, contáctanos.</p>
+    <p>Vozu está dirigida exclusivamente a personas mayores de 18 años. No recopilamos conscientemente información de menores de edad. Si eres padre, madre o tutor y crees que un menor ha usado la app, contáctanos y eliminaremos su información.</p>
 
     <h2>8. Cambios a esta política</h2>
     <p>Podemos actualizar esta política ocasionalmente. Te notificaremos de cambios significativos a través de la app. El uso continuado de Vozu después de los cambios implica aceptación de la política actualizada.</p>
@@ -152,7 +167,7 @@
         <h3>¿Tienes preguntas?</h3>
         <p>Contáctanos en cualquier momento:</p>
         <p><a href="mailto:mateusjhonalvaro@gmail.com">mateusjhonalvaro@gmail.com</a></p>
-        <p style="margin-top:8px; color:#555; font-size:13px;">KVANT · Bucaramanga, Colombia</p>
+        <p style="margin-top:8px; color:#555; font-size:13px;">KVANT · Girón, Santander, Colombia</p>
     </div>
 </main>
 
